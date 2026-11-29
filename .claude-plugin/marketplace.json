@@ -28,7 +28,7 @@
       "description": "Split a plan into phases, run each phase on the right model and effort, archive finished phases.",
       "source": {
         "source": "git-subdir",
-        "url": "Bentens99/the-gearbox",
+        "url": "https://github.com/Bentens99/the-gearbox.git",
         "path": "plugins/gearbox"
       }
     }
