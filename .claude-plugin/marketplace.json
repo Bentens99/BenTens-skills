@@ -1,0 +1,36 @@
+{
+  "name": "bentens-skills",
+  "description": "Claude Code skills by Bentens99",
+  "owner": {
+    "name": "Bentens99"
+  },
+  "plugins": [
+    {
+      "name": "distill",
+      "description": "Print one paste-ready /compact block with session-specific instructions, so work continues after compaction with only the context it needs.",
+      "source": "./plugins/distill"
+    },
+    {
+      "name": "visualize",
+      "description": "Turn a topic you are studying into a short Manim animation that builds intuition, and learn from your feedback on it. Run with /visualize.",
+      "source": "./plugins/visualize"
+    },
+    {
+      "name": "notebooklm-prep",
+      "description": "Convert files and folders into NotebookLM-optimized Markdown, with optional upload to a notebook.",
+      "source": {
+        "source": "github",
+        "repo": "Bentens99/notebooklm-prep"
+      }
+    },
+    {
+      "name": "gearbox",
+      "description": "Split a plan into phases, run each phase on the right model and effort, archive finished phases.",
+      "source": {
+        "source": "git-subdir",
+        "url": "Bentens99/the-gearbox",
+        "path": "plugins/gearbox"
+      }
+    }
+  ]
+}
