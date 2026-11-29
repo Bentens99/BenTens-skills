@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preflight for /visualize. Run with the python named in <skill>/.viz_config.json.
+"""Preflight for /visualize. Run with the python named in .viz_config.json (see vizpaths.py).
 Checks the packages, video decoding (PyAV), a mathtext equation, caption text in the
 configured font, and a colored eqc. Prints one line per check; exit 1 on failure.
 Writes only to a temporary folder. If it fails, run helpers/setup_env.py again.
@@ -34,7 +34,8 @@ def pkgs():
 
 
 def config_file():
-    cfg = Path(__file__).resolve().parent.parent / ".viz_config.json"
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from vizpaths import CONFIG as cfg
     if not cfg.exists():
         raise RuntimeError("no .viz_config.json: run helpers/setup_env.py")
     import json

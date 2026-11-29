@@ -18,6 +18,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -37,9 +38,11 @@ OK = GREEN_C      # correct / converged
 SCAFF = GREY_B    # scaffolding, axes, additions
 
 # Per-machine settings written by setup_env.py (font that renders Hebrew here, caption language)
-_SKILL = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from vizpaths import CONFIG as _CONFIG  # noqa: E402
+
 try:
-    _CFG = json.loads((_SKILL / ".viz_config.json").read_text())
+    _CFG = json.loads(_CONFIG.read_text())
 except (OSError, ValueError):
     _CFG = {}
 HEB_FONT = os.environ.get("VIZ_HEB_FONT", _CFG.get("heb_font", "Arial Hebrew"))

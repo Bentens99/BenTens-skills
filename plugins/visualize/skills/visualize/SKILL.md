@@ -12,7 +12,11 @@ learn from the reaction. Works on macOS, Windows and Linux.
 
 Paths used below:
 - `SKILL` = the folder this SKILL.md is in (usually `~/.claude/skills/visualize`).
-- `PY` = the `"python"` value in `SKILL/.viz_config.json` (the skill's own Python 3.12 venv
+- `DATA` = where this computer's setup and the user's own lessons live. Get it once per
+  session with `python3 SKILL/helpers/vizpaths.py` (Windows: `python` or `py`). It is `SKILL`
+  itself for a copied or linked install, and a fixed folder outside the skill for a plugin
+  install, so plugin updates keep the setup and the lessons.
+- `PY` = the `"python"` value in `DATA/.viz_config.json` (the skill's own Python 3.12 venv
   with Manim 0.22.1). If that file is missing, Step 0 creates it.
 - `OUT` = `<current project>/visualizations/`
 
@@ -24,7 +28,7 @@ Modes, from the arguments:
 - anything else: a new video, Steps 0 to 4.
 
 ## Step 0: setup, preflight and lessons
-1. **First run on this computer** (no `SKILL/.viz_config.json`): tell the user in one short
+1. **First run on this computer** (no `DATA/.viz_config.json`): tell the user in one short
    message that the skill will now download what it needs (uv, Python 3.12, Manim and its
    libraries, about 300 MB, a few minutes, nothing needs admin rights except possibly one
    system library), and wait for their OK. Then run, with any Python 3.8+ (`python3` on macOS
@@ -37,7 +41,8 @@ Modes, from the arguments:
      then run setup_env.py again. Exit 2: the user declined; stop.
 2. Once per session, run `PY SKILL/helpers/doctor.py`. If it fails, run setup_env.py again
    (with the user's OK), then doctor again. If it still fails, stop and show the user the output.
-2. Read `SKILL/lessons.md` in full. Every lesson applies unless the user says otherwise for
+3. Read `SKILL/lessons.md` in full, and also `DATA/lessons.md` if `DATA` is not `SKILL` and
+   that file exists (the user's own lessons). Every lesson applies unless the user says otherwise for
    this video. The plan in Step 2 names the lessons it applies.
 
 ## Step 1: get the source
@@ -54,7 +59,7 @@ Modes, from the arguments:
 ## Step 2: scope and plan, one message, then wait
 Chat messages (this plan, the delivery, feedback replies) are in the language the user wrote
 in, following any chat format their CLAUDE.md sets. On-screen captions use `caption_lang`
-from `.viz_config.json` (Hebrew by default). Send one message and wait for the user's OK:
+from `DATA/.viz_config.json` (Hebrew by default). Send one message and wait for the user's OK:
 1. **Core idea** in one sentence, and the source locations it rests on (page, slide, line).
 2. **Beat plan**: 4 to 7 beats with seconds each, total 60 to 90 s. If the idea needs more,
    propose numbered parts instead of one long video.
@@ -147,12 +152,15 @@ from `.viz_config.json` (Hebrew by default). Send one message and wait for the u
 ## Step 5: feedback loop
 1. Split the feedback into **video-specific** (fix in this video) and **general** (should change
    every future video). When unsure, ask which it is.
-2. Append each general point to `SKILL/lessons.md` right away, in its format. No approval needed.
+2. Append each general point to `DATA/lessons.md` right away, in its format. No approval needed.
+   If `DATA` is not `SKILL` and that file is missing, create it with the header and empty
+   `## P` and `## T` sections from `SKILL/lessons.md` first. Never write lessons into `SKILL`
+   when `DATA` is elsewhere: a plugin update would erase them.
 3. Re-render with the fixes, verify again (Step 3), send again, and name the lessons applied.
 4. If a lesson now appears 2 or more times, or conflicts with a rule in this file, propose an
    exact diff to SKILL.md and apply it only after the user approves. Never edit SKILL.md otherwise.
 5. If two lessons conflict, show both to the user and ask which wins. Do not overwrite.
-6. Technical discoveries (a bug and its fix) go into lessons.md as `T` lessons.
+6. Technical discoveries (a bug and its fix) go into `DATA/lessons.md` as `T` lessons.
 7. End the feedback turn by quoting the lesson lines you added, so the user sees what was learned.
 
 ## Housekeeping
@@ -167,4 +175,4 @@ to repeat: it reuses what already works and fixes what is missing, then runs doc
   macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
   Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
   then `uv run --python 3.12 SKILL/helpers/setup_env.py --yes`
-- To start over, delete `SKILL/.venv` and `SKILL/.viz_config.json`, then run setup again.
+- To start over, delete `DATA/.venv` and `DATA/.viz_config.json`, then run setup again.

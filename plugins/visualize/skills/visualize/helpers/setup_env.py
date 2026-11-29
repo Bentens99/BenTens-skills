@@ -5,15 +5,16 @@ Runs with any Python 3.8+ (standard library only). Steps:
   1. uv: found, or downloaded from astral.sh into the user's home (no admin rights)
   2. system libraries: none on Windows; cairo + pkg-config on macOS (Homebrew);
      cairo + pango dev packages on Linux (needs sudo, so it prints the command)
-  3. Python 3.12 venv in <skill>/.venv (uv downloads Python itself if needed)
+  3. Python 3.12 venv in <data>/.venv (uv downloads Python itself if needed)
   4. pinned packages: manim, numpy, matplotlib
-  5. picks a font that renders Hebrew, writes <skill>/.viz_config.json
+  5. picks a font that renders Hebrew, writes <data>/.viz_config.json
+     (<data> = the skill folder, or a fixed folder for plugin installs: see vizpaths.py)
   6. runs doctor.py
 
 usage: setup_env.py [--yes] [--lang he|en] [--venv PATH]
   --yes    do not ask before downloading (the skill passes it after the user agreed in chat)
   --lang   caption language, default he
-  --venv   use or create the venv at PATH instead of <skill>/.venv
+  --venv   use or create the venv at PATH instead of <data>/.venv
 Exit codes: 0 ready, 2 user declined, 3 a system step needs the user (command printed).
 """
 import argparse
@@ -26,7 +27,8 @@ import sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
-CONFIG = SKILL / ".viz_config.json"
+sys.path.insert(0, str(SKILL / "helpers"))
+from vizpaths import CONFIG, DATA, VENV  # noqa: E402
 PINS = ["manim==0.22.1", "numpy==2.5.4", "matplotlib==3.11.2"]
 PY_VERSION = "3.12"
 OS = platform.system()  # Darwin, Linux, Windows
@@ -176,8 +178,9 @@ def main():
     a = ap.parse_args()
 
     old = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
-    venv = Path(a.venv).expanduser().resolve() if a.venv else SKILL / ".venv"
-    say(f"system: {OS} {platform.machine()}, skill folder: {SKILL}")
+    venv = Path(a.venv).expanduser().resolve() if a.venv else VENV
+    DATA.mkdir(parents=True, exist_ok=True)
+    say(f"system: {OS} {platform.machine()}, skill folder: {SKILL}, data folder: {DATA}")
 
     uv = ensure_uv(a.yes)
     env = system_libs(a.yes)
