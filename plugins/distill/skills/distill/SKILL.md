@@ -26,7 +26,8 @@ Find, in this session only:
 - The exact next step.
 - Open problems: each with what was tried and what is suspected. Mark unconfirmed guesses as unconfirmed. If the state of a file is unclear (an experiment may not be reverted), say so.
 - Exact identifiers that the next steps need: file paths, commands, test commands, values, IDs, URLs, env var names.
-- Approaches that failed and should not be repeated.
+- Every file path, directory and file name mentioned so far, each with what was done or decided for it.
+- Approaches that failed and should not be repeated, and what you searched for, opened or ran that came to nothing and the user might ask about later.
 - An earlier compaction summary ("This session is being continued from a previous conversation..."). If there is one, its still-relevant items go under CARRIED FORWARD, word for word. Leave out items that are now done or superseded; their current state goes under DONE or PENDING. If a carried item is over 100 characters, split it at a sentence or clause boundary without changing any words.
 
 If nothing is pending, do not print a block. Reply with one line in the user's language suggesting `/clear` or a fresh session instead.
@@ -56,7 +57,7 @@ OPEN PROBLEMS:
 IDENTIFIERS:
 - `...`
 FAILED APPROACHES:
-- ...
+- ... (including searches and checks that found nothing)
 RESUME CHECK:
 - Before acting, restate the goal and the next step.
 - Then confirm pending items against the files, and git status if this is a git repo.
